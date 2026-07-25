@@ -1,0 +1,59 @@
+# =============================================================================
+# Whitelist: only track source code, docs/, README, and build entrypoints.
+# Everything else stays local (logs, eval dumps, novels, IDE, binaries, …).
+# =============================================================================
+
+# Ignore everything first
+*
+# Allow git to traverse directories
+!**/
+
+# --- keep ---
+!.gitignore
+!README.md
+!CMakeLists.txt
+!LICENSE
+
+!src/
+!src/**
+
+!include/
+!include/**
+
+!docs/
+!docs/**
+
+!scripts/
+!scripts/**
+
+# Vendored headers required to build
+!third_party/
+!third_party/**
+
+# Release installers only (not full payload trees)
+!dist/
+!dist/TermClerk-*-Setup.exe
+!dist/TermClerk-*-win64.zip
+
+# --- never track these even under allowed trees ---
+**/build/
+**/cmake-build*/
+**/CMakeCache.txt
+**/CMakeFiles/
+**/compile_commands.json
+**/bin/
+**/*.obj
+**/*.o
+**/*.a
+**/*.lib
+**/*.dll
+**/*.pdb
+**/*.ilk
+**/*.log
+**/*.tmp
+**/.env
+**/.DS_Store
+**/Thumbs.db
+**/.vs/
+**/.vscode/
+**/*.user
